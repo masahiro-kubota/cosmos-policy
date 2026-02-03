@@ -1,2 +1,11 @@
 /.cuda-name
 /build
+/datasets/
+
+# Video files
+*.mp4
+*.avi
+*.mov
+
+# Rollouts
+rollouts/

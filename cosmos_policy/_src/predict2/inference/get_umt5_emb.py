@@ -544,7 +544,8 @@ class UMT5EncoderModel:
         self,
         text_len=512,
         dtype=torch.bfloat16,
-        device=torch.cuda.current_device(),
+        device=torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu"),
+
         checkpoint_path="s3://bucket/cosmos_diffusion_v2/pretrain_weights/models_t5_umt5-xxl-enc-bf16.pth",
         tokenizer_path="google/umt5-xxl",
         credential_path: Optional[str] = "credentials/s3_training.secret",
